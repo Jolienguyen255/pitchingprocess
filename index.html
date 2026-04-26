@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook: Quy trình đấu thầu Agency tại Brand</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #111111;
+    --gray-dark: #333333;
+    --gray-mid: #666666;
+    --gray-light: #999999;
+    --gray-line: #E0E0E0;
+    --gray-bg: #F5F5F5;
+    --white: #FFFFFF;
+    --accent-blue: #1A3FBF;
+    --accent-blue-bg: #EEF2FF;
+    --accent-blue-border: #C3CEFC;
+    --accent-amber: #92470A;
+    --accent-amber-bg: #FFF3E0;
+    --accent-amber-border: #FFCC80;
+    --accent-red: #B71C1C;
+    --accent-red-bg: #FFEBEE;
+    --accent-red-border: #FFCDD2;
+    --accent-green: #1B5E20;
+    --accent-green-bg: #E8F5E9;
+    --accent-green-border: #A5D6A7;
+    --accent-teal: #004D40;
+    --accent-teal-bg: #E0F2F1;
+    --accent-teal-border: #80CBC4;
+    --sidebar-w: 240px;
+    --font: 'Be Vietnam Pro', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.75;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    background: var(--black);
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 0 1.5rem 1.75rem;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .sidebar-logo .label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #666;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sidebar-logo .title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .sidebar-nav {
+    padding: 1.25rem 0;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: #555;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem 0.25rem;
+    font-weight: 600;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.5rem 1.5rem;
+    color: #999;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.15s ease;
+    border-left: 2px solid transparent;
+  }
+  .nav-link:hover {
+    color: var(--white);
+    background: rgba(255,255,255,0.05);
+    border-left-color: #444;
+  }
+  .nav-link.active {
+    color: var(--white);
+    background: rgba(255,255,255,0.08);
+    border-left-color: var(--white);
+    font-weight: 500;
+  }
+
+  .nav-link .num {
+    font-size: 10px;
+    background: #2a2a2a;
+    color: #666;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .nav-link.active .num {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .sidebar-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #2a2a2a;
+    font-size: 11px;
+    color: #444;
+    line-height: 1.5;
+  }
+  .sidebar-footer .source-note {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin-top: 8px;
+  }
+  .sidebar-footer .dot-red {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #c0392b;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    max-width: 860px;
+    padding: 4rem 3.5rem 6rem;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding-bottom: 3rem;
+    border-bottom: 2px solid var(--black);
+    margin-bottom: 3.5rem;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--gray-light);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--black);
+    margin-bottom: 1rem;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--gray-mid);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.75rem;
+  }
+  .hero-meta-item { }
+  .hero-meta-item .meta-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .hero-meta-item .meta-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-dark);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.75rem;
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  /* ── CALLOUT BLOCKS ── */
+  .callout {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    border-left: 3px solid;
+  }
+  .callout.blue  { background: var(--accent-blue-bg);  border-color: var(--accent-blue);  }
+  .callout.amber { background: var(--accent-amber-bg); border-color: var(--accent-amber); }
+  .callout.red   { background: var(--accent-red-bg);   border-color: var(--accent-red);   }
+  .callout.green { background: var(--accent-green-bg); border-color: var(--accent-green); }
+  .callout.teal  { background: var(--accent-teal-bg);  border-color: var(--accent-teal);  }
+
+  .callout-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .callout.blue  .callout-label { color: var(--accent-blue);  }
+  .callout.amber .callout-label { color: var(--accent-amber); }
+  .callout.red   .callout-label { color: var(--accent-red);   }
+  .callout.green .callout-label { color: var(--accent-green); }
+  .callout.teal  .callout-label { color: var(--accent-teal);  }
+
+  .callout-body {
+    font-size: 14px;
+    color: var(--gray-dark);
+    line-height: 1.65;
+  }
+  .callout.blue  .callout-body { color: var(--accent-blue);  }
+  .callout.amber .callout-body { color: var(--accent-amber); }
+  .callout.red   .callout-body { color: var(--accent-red);   }
+  .callout.green .callout-body { color: var(--accent-green); }
+  .callout.teal  .callout-body { color: var(--accent-teal);  }
+
+  /* ── LIST ITEMS ── */
+  .item-list { }
+  .item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-line);
+    font-size: 14px;
+    color: var(--gray-dark);
+    line-height: 1.6;
+  }
+  .item:last-child { border-bottom: none; }
+  .item-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gray-line);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+  .item strong { color: var(--black); font-weight: 600; }
+  .item .added { color: #c0392b; }
+  .item .source { font-size: 11px; color: #c0392b; opacity: 0.8; font-style: italic; }
+
+  /* ── STEPS ── */
+  .steps { }
+  .step {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gray-line);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-n {
+    width: 28px; height: 28px;
+    background: var(--gray-bg);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-mid);
+    flex-shrink: 0;
+  }
+  .step-body { }
+  .step-body strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--black);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .step-body p {
+    font-size: 13px;
+    color: var(--gray-mid);
+    line-height: 1.6;
+  }
+  .step-body .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+    letter-spacing: 0.04em;
+  }
+  .badge-blue  { background: var(--accent-blue-bg);  color: var(--accent-blue);  border: 1px solid var(--accent-blue-border); }
+  .badge-amber { background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid var(--accent-amber-border); }
+  .badge-red   { background: var(--accent-red-bg);   color: var(--accent-red);   border: 1px solid var(--accent-red-border); }
+  .badge-green { background: var(--accent-green-bg); color: var(--accent-green); border: 1px solid var(--accent-green-border); }
+
+  /* ── METRICS GRID ── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .metric {
+    background: var(--gray-bg);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--gray-light);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .metric-val {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.1;
+  }
+  .metric-sub {
+    font-size: 12px;
+    color: var(--gray-mid);
+    margin-top: 2px;
+  }
+
+  /* ── SCORE BAR ── */
+  .score-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .score-bar {
+    flex: 1;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+  .score-bar.mkt { background: var(--accent-blue-bg); border: 1px solid var(--accent-blue-border); }
+  .score-bar.pro { background: var(--accent-amber-bg); border: 1px solid var(--accent-amber-border); }
+  .score-pct {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .score-bar.mkt .score-pct { color: var(--accent-blue); }
+  .score-bar.pro .score-pct { color: var(--accent-amber); }
+  .score-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .score-bar.mkt .score-name { color: var(--accent-blue); }
+  .score-bar.pro .score-name { color: var(--accent-amber); }
+  .score-desc {
+    font-size: 12px;
+    color: var(--gray-mid);
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist { }
+  .check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--gray-line);
+    font-size: 14px;
+    color: var(--gray-dark);
+    line-height: 1.6;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--gray-line);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* ── PAYMENT TIMELINE ── */
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 22px; left: 14px; right: 14px;
+    height: 1px;
+    background: var(--gray-line);
+  }
+  .tl-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+  .tl-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    z-index: 1;
+  }
+  .tl-dot.d60 { background: var(--accent-green-bg); color: var(--accent-green); border: 1.5px solid var(--accent-green-border); }
+  .tl-dot.d90 { background: var(--accent-amber-bg); color: var(--accent-amber); border: 1.5px solid var(--accent-amber-border); }
+  .tl-dot.d120 { background: var(--accent-red-bg); color: var(--accent-red); border: 1.5px solid var(--accent-red-border); }
+  .tl-label { font-size: 12px; font-weight: 600; color: var(--black); }
+  .tl-sub { font-size: 11px; color: var(--gray-mid); margin-top: 2px; }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 1rem;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--gray-line);
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gray-line);
+    color: var(--gray-dark);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--black); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--gray-line);
+    margin: 2rem 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; }
+    .main { margin-left: 0; padding: 2rem 1.25rem; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .score-row { flex-direction: column; }
+    .hero h1 { font-size: 28px; }
+  }
+
+  /* active state via JS */
+  .nav-link { cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="label">Internal BD Playbook</div>
+    <div class="title">Quy trình đấu thầu Agency tại Brand</div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Nội dung</div>
+    <a class="nav-link active" href="#s1"><span class="num">1</span>Cơ cấu tổ chức</a>
+    <a class="nav-link" href="#s2"><span class="num">2</span>Ngân sách Marketing</a>
+    <a class="nav-link" href="#s3"><span class="num">3</span>Quy trình đấu thầu</a>
+    <a class="nav-link" href="#s4"><span class="num">4</span>Cơ cấu điểm</a>
+    <a class="nav-link" href="#s5"><span class="num">5</span>Loại dự án & Vendor list</a>
+    <a class="nav-link" href="#s6"><span class="num">6</span>Payment term</a>
+    <a class="nav-link" href="#s7"><span class="num">7</span>Red flags</a>
+    <a class="nav-link" href="#s8"><span class="num">8</span>Checklist BD</a>
+  </div>
+
+  <div class="sidebar-footer">
+    Tổng hợp từ buổi sharing nội bộ.
+    <div class="source-note">
+      <div class="dot-red"></div>
+      <span>Chữ đỏ = thông tin bổ sung ngoài note gốc, có ghi nguồn.</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">BD Playbook — Nội bộ</div>
+    <h1>Quy trình đấu thầu Agency tại Brand</h1>
+    <p class="hero-desc">Cẩm nang dành cho BD Lead — tổng hợp từ buổi sharing của sếp về cơ cấu tổ chức bên Brand, quy trình pitching, cơ cấu điểm, payment term và các red flag cần nhận biết sớm.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="meta-label">Nguồn</div>
+        <div class="meta-val">Training nội bộ</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="meta-label">Đối tượng</div>
+        <div class="meta-val">BD Team</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="meta-label">Phạm vi</div>
+        <div class="meta-val">Brand-side Procurement</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Cơ cấu tổ chức bên Brand</h2>
+    </div>
+
+    <div class="card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <strong>MKT Director</strong>
+            <p>Người phê duyệt ngân sách và quyết định về KPI chiến dịch. Chịu trách nhiệm về kết quả dự án — chiếm 60% trọng số đánh giá kỹ thuật. Có thể phát sinh yêu cầu báo giá adhoc riêng ngoài AWO chính thức.</p>
+            <span class="badge badge-blue">PIC phần kỹ thuật</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <strong>Head of Procurement</strong>
+            <p>1 người head deal mua sắm cho toàn bộ 1 brand. Đây là người BD cần đào sâu nhất để get insight — đặc biệt về payment term và cơ chế vendor list.</p>
+            <span class="badge badge-amber">Key person cần "đào"</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <strong>Procurement team</strong>
+            <p>Đánh giá 40% về giá. KPI của họ là saving tiền so với báo giá ban đầu. Bắt buộc phải có tối thiểu 3 báo giá cạnh tranh. Chỉ bắt đầu quan tâm payment term sau khi giá tổng đã submit xong.</p>
+            <span class="badge badge-amber">PIC phần giá</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-label">Insight BD</div>
+      <div class="callout-body">MKT Director care về KPI chiến dịch, còn Procurement mới là người quyết định cuối về giá và payment. Phải build quan hệ song song với cả hai — không chỉ tập trung vào MKT.</div>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Ngân sách Marketing</h2>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">MKT budget / Revenue</div>
+        <div class="metric-val">8–10%</div>
+        <div class="metric-sub">Thông thường</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">PIC phê duyệt</div>
+        <div class="metric-val" style="font-size:18px; margin-top:4px;">MKT Director</div>
+        <div class="metric-sub">Người ký duyệt cuối</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">MF hợp lý</div>
+        <div class="metric-val">10–12%</div>
+        <div class="metric-sub">Có balance ratecard</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Cơ cấu multi-brand</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div>Brand thường có nhiều sub-brand (Brand A, B, C) — mỗi sub-brand có ngân sách phân bổ riêng và xác định "brand key" trước khi tìm agency.</div></div>
+        <div class="item"><div class="item-dot"></div><div>Agency pitch theo từng brand cụ thể — không pitch chung chung cho toàn bộ portfolio.</div></div>
+        <div class="item"><div class="item-dot"></div><div>Global MF (Management Fee) thường rẻ hơn local 3–4%. Agency có MF cao hơn vẫn OK nếu trong khoảng 10–12% và bù lại bằng ratecard rẻ hơn — Procurement tính tổng thể, không tính từng hạng mục.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Quy trình đấu thầu</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Các bước chính</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">1</div>
+          <div class="step-body">
+            <strong>Brand xác định brand key & phân bổ ngân sách</strong>
+            <p>MKT Director approve budget theo % revenue, phân bổ xuống từng sub-brand.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">2</div>
+          <div class="step-body">
+            <strong>Mời agency tham gia pitching (min 3 agency)</strong>
+            <p>Procurement lấy ratecard, kiểm tra vendor list. Chỉ agency đã vào vendor list mới được tham gia AWO.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">3</div>
+          <div class="step-body">
+            <strong>Agency submit báo giá & proposal</strong>
+            <p>Bao gồm giá tổng, payment term, các điều kiện tài chính. Chấm điểm 60% kỹ thuật (MKT) + 40% giá (Procurement).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">4</div>
+          <div class="step-body">
+            <strong>Procurement negotiate với agency điểm cao</strong>
+            <p>Nếu nhiều agency gần điểm nhau → Procurement deal với agency điểm cao để nâng lên. KHÔNG deal với agency điểm thấp.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">5</div>
+          <div class="step-body">
+            <strong>Chốt vendor, ký hợp đồng, nghiệm thu</strong>
+            <p>Xác định điều kiện nghiệm thu ngay từ đầu — đây là trigger để release payment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Cơ cấu điểm đánh giá</h2>
+    </div>
+
+    <div class="score-row">
+      <div class="score-bar mkt">
+        <div class="score-pct">60%</div>
+        <div class="score-name">Kỹ thuật — MKT chấm</div>
+        <div class="score-desc">Năng lực, KPI cam kết, case study, team setup, phương pháp luận.</div>
+      </div>
+      <div class="score-bar pro">
+        <div class="score-pct">40%</div>
+        <div class="score-name">Giá — Procurement chấm</div>
+        <div class="score-desc">Giá tổng submit, payment term, điều kiện tài chính, deposit.</div>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-label">Cơ chế bias điểm</div>
+      <div class="callout-body">Nếu nhiều agency có điểm tổng gần nhau → Procurement sẽ chủ động deal riêng với agency có điểm cao để kéo điểm lên. Họ KHÔNG deal với agency điểm thấp để kéo xuống. Chiến lược: win phần kỹ thuật trước, rồi mới negotiate giá.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Cách báo giá theo 3 mức</div>
+      <table>
+        <tr>
+          <th>Mức</th>
+          <th>Dùng khi nào</th>
+        </tr>
+        <tr>
+          <td><strong>Min</strong></td>
+          <td>Cần thắng bằng giá, hoặc đang trong tình huống red flag (call gấp, khả năng chân gỗ).</td>
+        </tr>
+        <tr>
+          <td><strong>Middle</strong></td>
+          <td>Tham chiếu chuẩn — dùng cho phần lớn brief thông thường. Procurement hay lấy mức này.</td>
+        </tr>
+        <tr>
+          <td><strong>Max</strong></td>
+          <td>Brief lớn, client premium, scope phức tạp, hoặc khi có lợi thế cạnh tranh rõ ràng.</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- S5 -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Loại dự án & Vendor list</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">AWO — Annual Work Order</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div>Procurement lấy ratecard từ agency — <strong>phải vào được vendor list</strong> mới tham gia AWO. Đây là điều kiện bắt buộc.</div></div>
+        <div class="item"><div class="item-dot"></div><div>Phải có ratecard đầy đủ Min / Middle / Max — thiếu là bỏ qua nhiều brief lớn.</div></div>
+        <div class="item"><div class="item-dot"></div><div class="added">Vendor list thường được review định kỳ hàng năm, phổ biến vào Q4 hoặc đầu Q1. Agency cần nộp hồ sơ đúng chu kỳ để không lỡ cơ hội. <span class="source">[Bổ sung — thực tiễn phổ biến tại FMCG/MNC]</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Adhoc</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div>Phát sinh khi MKT Director có yêu cầu báo giá riêng ngoài AWO — thường nhanh, không qua full tender.</div></div>
+        <div class="item"><div class="item-dot"></div><div class="added">Adhoc là cơ hội để prove năng lực và build track record trước khi vào AWO chính thức. Nên chủ động tìm adhoc để tạo entry point. <span class="source">[Bổ sung từ góc nhìn BD thực chiến]</span></div></div>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-label">Nếu không join pitch được</div>
+      <div class="callout-body">Bắt buộc phải gửi partner thay thế — vì Brand phải chạy KPI số lượng vendor (min 3). Nếu rút mà không báo → vào blacklist. Không rút im lặng trong bất kỳ hoàn cảnh nào.</div>
+    </div>
+  </section>
+
+  <!-- S6 -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Payment term</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot d60">60</div>
+        <div class="tl-label">60 ngày</div>
+        <div class="tl-sub">Thông thường</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot d90">90</div>
+        <div class="tl-label">90 ngày</div>
+        <div class="tl-sub">Phổ biến MNC</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot d120">120</div>
+        <div class="tl-label">120 ngày</div>
+        <div class="tl-sub">Dài nhất</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tại sao Procurement quan tâm payment term?</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div>Procurement chỉ bắt đầu hỏi payment term sau khi giá tổng đã được submit — không hỏi trước.</div></div>
+        <div class="item"><div class="item-dot"></div><div>Vì CFP (Cash Flow Planning): mỗi 30 ngày delay payment → Brand được cộng thêm ~1% lợi nhuận trên dòng tiền.</div></div>
+        <div class="item"><div class="item-dot"></div><div>Các điều kiện cần làm rõ ngay khi brief: thanh toán sau khi nghiệm thu hay sau khi phát hành? Chu kỳ thanh toán? Có deposit không?</div></div>
+        <div class="item"><div class="item-dot"></div><div><strong>Nghiệm thu (acceptance)</strong> là điều kiện để trigger payment — phải xác định rõ điều kiện nghiệm thu từ đầu, tránh tranh chấp sau.</div></div>
+      </div>
+    </div>
+
+    <div class="callout teal">
+      <div class="callout-label">Chiến thuật báo giá</div>
+      <div class="callout-body">Nếu chấp nhận payment 90–120 ngày, hãy tính thêm chi phí vốn vào giá quote. Đừng báo giá flat mà không tính yếu tố này — đây là khoản chi phí thực, không phải nhượng bộ thương lượng.</div>
+    </div>
+  </section>
+
+  <!-- S7 -->
+  <section class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Red flags cần nhận biết sớm</h2>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-label">Red flag: Call sát ngày quá</div>
+      <div class="callout-body">Khả năng cao đây là "chân gỗ" — brand đã chọn vendor rồi, chỉ cần thêm 1–2 báo giá để đủ 3 theo quy định procurement. Winrate thực tế chỉ khoảng 10%.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Vẫn muốn vào dù biết là red flag?</div>
+      <div class="item-list">
+        <div class="item"><div class="item-dot"></div><div>Báo giá <strong>Min, all-in tất cả scope</strong> — không đầu tư effort cao vào brief này.</div></div>
+        <div class="item"><div class="item-dot"></div><div>Coi đây là cơ hội để brand biết tên mình, không kỳ vọng thắng deal lần này.</div></div>
+        <div class="item"><div class="item-dot"></div><div class="added">Nếu tham gia thường xuyên dù không thắng, brand có thể invite mình vào các tender thật sự sau này khi cần thêm vendor. <span class="source">[Bổ sung — góc nhìn BD dài hạn]</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8 -->
+  <section class="section" id="s8">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Checklist BD trước khi pitch</h2>
+    </div>
+
+    <div class="card">
+      <div class="checklist">
+        <div class="check-item"><div class="check-box"></div><div>Mình đã vào vendor list của brand này chưa? Nếu chưa, có thể vào qua adhoc trước không?</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Đã có ratecard đầy đủ Min / Middle / Max? Procurement sẽ hỏi ngay trong lần gặp đầu tiên.</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Brief đến sớm hay gấp? Nếu &lt; 3 ngày → kiểm tra ngay red flag trước khi đầu tư effort.</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Đã biết MKT Director muốn gì về KPI cụ thể? (60% điểm đến từ đây — đây là phần cần win trước).</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Đã hỏi rõ payment term và điều kiện nghiệm thu chưa? Phải biết trước khi báo giá.</div></div>
+        <div class="check-item"><div class="check-box"></div><div>MF của mình có trong khoảng 10–12%? Có cân bằng với ratecard không khi nhìn tổng thể?</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Nếu không thể join pitch → đã tìm partner thay thế chưa? Tuyệt đối không rút im lặng.</div></div>
+        <div class="check-item"><div class="check-box"></div><div>Đã build quan hệ với cả MKT Director lẫn Head of Procurement chưa, hay chỉ đang tiếp một bên?</div></div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <div class="callout-label">Mục tiêu dài hạn</div>
+      <div class="callout-body">BD không chỉ là thắng từng pitch — mà là xây dựng vị trí trong vendor list của brand để được invited vào các AWO lớn mà không cần outbound. Ratecard + quan hệ Procurement là hai asset chiến lược cần đầu tư từ sớm.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const links = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('.section');
+
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        links.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
